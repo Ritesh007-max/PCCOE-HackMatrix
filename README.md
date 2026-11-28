@@ -21,7 +21,6 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Event-HackMatrix%202026%20%7C%20PCCOE-blueviolet?style=flat-square" alt="HackMatrix PCCOE" />
-  <img src="https://img.shields.io/badge/Android-Kotlin%202.1%20%7C%20Jetpack%20Compose-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android Native" />
   <img src="https://img.shields.io/badge/Web%20Frontend-React%2019.2%20%7C%20Vite%208.3-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19" />
   <img src="https://img.shields.io/badge/Gateway-Node.js%2018%2B%20%7C%20Express%205.2-339933?style=flat-square&logo=node.js&logoColor=white" alt="Express 5" />
   <img src="https://img.shields.io/badge/AI%20Microservice-FastAPI%200.111%20%7C%20Python%203.11-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
@@ -41,22 +40,19 @@
    - [Citizen Features](#citizen-features)
    - [Reviewer & Administrative Features](#reviewer--administrative-features)
    - [AI & Policy Intelligence Features](#ai--policy-intelligence-features)
-   - [Native Android Mobile Features](#native-android-mobile-features)
 5. [Solution Overview & System Architecture](#5-solution-overview--system-architecture)
 6. [Live Links & Project Resources](#6-live-links--project-resources)
 7. [Comparison: myScheme.gov.in vs FIN](#7-comparison-myschemegovin-vs-fin)
 8. [Technology Stack](#8-technology-stack)
 9. [Repository Structure](#9-repository-structure)
 10. [Installation & Local Setup](#10-installation--local-setup)
-11. [Run the FIN Android App](#11-run-the-fin-android-app)
-12. [Android APK Location & Download Instructions](#12-android-apk-location--download-instructions)
-13. [Configuration & Environment Variables](#13-configuration--environment-variables)
-14. [API Overview](#14-api-overview)
-15. [Screenshots & Visual Demos](#15-screenshots--visual-demos)
-16. [Testing & Quality Assurance](#16-testing--quality-assurance)
-17. [Security, Privacy & Responsible-Use Limitations](#17-security-privacy--responsible-use-limitations)
-18. [Roadmap & Future Improvements](#18-roadmap--future-improvements)
-19. [Contributors, Acknowledgements & License](#19-contributors-acknowledgements--license)
+11. [Configuration & Environment Variables](#11-configuration--environment-variables)
+12. [API Overview](#12-api-overview)
+13. [Screenshots & Visual Demos](#13-screenshots--visual-demos)
+14. [Testing & Quality Assurance](#14-testing--quality-assurance)
+15. [Security, Privacy & Responsible-Use Limitations](#15-security-privacy--responsible-use-limitations)
+16. [Roadmap & Future Improvements](#16-roadmap--future-improvements)
+17. [Contributors, Acknowledgements & License](#17-contributors-acknowledgements--license)
 
 ---
 
@@ -83,7 +79,7 @@ FIN converts unstructured public policy documents into an **auditable, determini
 - Ingests **4,752 Central and State policy guidelines** using hybrid BM25 lexical and FAISS vector retrieval.
 - Parses applicant certificates (Aadhaar, Income Certificates, PAN) via **OCR metadata extraction** to cross-validate claims before submission.
 - Synthesizes clear, plain-language explanations that cite the **exact statutory clause, gazette rule, and official source**.
-- Provides a unified **web portal** (React 19) and **native mobile client** (Kotlin + Jetpack Compose), backed by a dedicated **reviewer governance queue**.
+- Provides a unified **web portal** (React 19), backed by a dedicated **reviewer governance queue**.
 
 ---
 
@@ -115,7 +111,7 @@ India operates one of the world's largest public welfare ecosystems, yet over 60
 - [x] **Deterministic Eligibility Engine:** Guarantee zero-hallucination eligibility verdicts (`ELIGIBLE`, `INELIGIBLE`, `BORDERLINE`, `UNKNOWN`) backed by arithmetic code evaluators.
 - [x] **Pre-Submission Document Pre-validation:** Extract certificate dates, authority stamps, and identity proofs via OCR to flag missing documents before filing.
 - [x] **Auditable Legal Citations:** Cite exact statutory clause numbers, gazette dates, and official ministerial links for every decision.
-- [x] **Dual-Platform Implementation:** Deliver parity across a responsive React 19 web portal and a native Kotlin/Jetpack Compose Android app (SDK 26–37).
+- [x] **Web Platform Implementation:** Deliver a responsive React 19 web portal for citizens and reviewers.
 - [x] **Administrative Reviewer Queue:** Enable civic officers to review applications, audit side-by-side OCR scans, record official decisions, and enter mandatory remarks.
 - [ ] *Future:* Direct UIDAI Aadhaar e-KYC sandbox integration and automated DigiLocker document ingestion.
 
@@ -150,13 +146,6 @@ India operates one of the world's largest public welfare ecosystems, yet over 60
 - **LLM Grounding & Explanation:** Google Gemini 2.5 Flash with temperature constraints, strictly synthesizing explanations citing retrieved policy clauses.
 - **OCR Text & Fact Parser:** PyMuPDF extraction pipelines parsing scanned certificates into structured JSON attributes.
 
-### Native Android Mobile Features
-- **Modern Jetpack Compose UI:** 100% native declarative UI using Material Design 3 tokens, custom FIN styling, and dark/light adaptive theming.
-- **Android KeyStore AES-256 Storage:** Hardware-backed encrypted session management via Jetpack Security (`EncryptedSharedPreferences`).
-- **Complete Feature Parity:** Native implementation of Onboarding, Login/Signup, Citizen Dashboard, Scheme Discovery, Scheme Details, Eligibility Evaluator, Document Vault, OCR viewer, Citizen Chat, Reviewer Queue, and Application Tracking.
-- **Receipt Sharing:** Share official application receipts via native Android Share Chooser (`Intent.ACTION_SEND`).
-- **Hardened Security:** `allowBackup="false"`, redacted Bearer tokens in OkHttp debug logs, strict HTTPS network security configuration, and safe `try-catch` intent handlers.
-
 ---
 
 ## 5. Solution Overview & System Architecture
@@ -167,7 +156,6 @@ FIN operates as a distributed, four-tier architecture separating the client inte
 flowchart TB
     subgraph ClientLayer["Presentation Tier"]
         Web["React 19 + Vite Web Portal\n(Citizen & Reviewer Views)"]
-        Android["Native Kotlin / Jetpack Compose\n(Android 8.0+ / SDK 37)"]
     end
 
     subgraph GatewayLayer["Backend API Gateway (Node.js / Express 5)"]
@@ -191,7 +179,6 @@ flowchart TB
     end
 
     Web -->|"HTTPS REST"| Gateway
-    Android -->|"Retrofit HTTPS"| Gateway
     Gateway --> CorsEngine
     CorsEngine --> AuthMid
     AuthMid -->|"Read / Write"| Postgres
@@ -204,7 +191,7 @@ flowchart TB
 ```
 
 ### Security Boundaries & Layer Responsibilities
-1. **Client Tier (`/FrontEnd` & `/android_app`):** Renders UI, caches tokens in local encrypted storage, and sends requests with Bearer JWT headers. Does not make authoritative security decisions.
+1. **Client Tier (`/FrontEnd`):** Renders UI, caches tokens in local storage, and sends requests with Bearer JWT headers. Does not make authoritative security decisions.
 2. **Backend API Gateway (`/BackEnd`):** Terminates client traffic, validates JWT signatures, enforces role claims (`citizen` vs. `reviewer`), handles file upload safety checks, and manages database queries.
 3. **Intelligence Microservice (`/Intelligence`):** Protected internal microservice accessible via `X-AI-Service-Key`. Does not expose public anonymous access. Executes vector queries, runs deterministic rule evaluations, and queries Gemini LLMs.
 4. **Data Tier (Supabase):** Managed cloud PostgreSQL with Row-Level Security (RLS) policies and private encrypted object storage for supporting documents.
@@ -243,7 +230,6 @@ The table below provides a factual comparison between the official **myScheme** 
 | **Document Processing** | Static checklist of required documents per scheme. | Document Vault with OCR extraction (certificate ID, date, income, authority). | `Implemented` |
 | **AI Question Answering** | FAQ lists and basic automated search filters. | Grounded RAG conversational assistant with Gemini 2.5 Flash. | `Implemented` |
 | **Administrative Review** | Citizens redirected to external ministerial portals to apply. | Built-in Reviewer audit queue with document split-views and decision logging. | `Implemented` |
-| **Mobile Access** | Responsive mobile web browser interface. | Fully native Kotlin + Jetpack Compose Android app (SDK 26–37). | `Implemented` |
 | **Application Tracking** | Tracking occurs independently on each external ministry website. | Unified application tracking timeline and cryptographic receipt generator. | `Implemented` |
 | **Language Support** | Major scheduled Indian languages supported on web. | 13 Indian languages via DOM translation engine + Speech synthesis (TTS). | `Implemented` |
 | **Legal Authority** | **Authoritative:** Official Ministry of Electronics & IT initiative. | **Informational Guidance:** Independent academic/hackathon prototype. | *Independent Prototype* |
@@ -275,10 +261,6 @@ The table below provides a factual comparison between the official **myScheme** 
 | | PyMuPDF | `1.24.0` | Fast, layout-aware PDF parsing and document fact extraction. |
 | | FAISS CPU | `1.8.0` | Efficient similarity vector search over scheme embeddings. |
 | | Google Generative AI | `0.5.0` | Google Gemini 2.5 Flash SDK for grounded policy explanations. |
-| **Android Mobile** | Kotlin | `2.1.0` | Modern, null-safe language targeting Android runtime. |
-| | Jetpack Compose | BOM `2024.09.00` | Declarative UI toolkit with Material 3 components and animations. |
-| | Retrofit / OkHttp | `2.11.0 / 4.12.0` | Type-safe HTTP networking with redacted token logging in debug mode. |
-| | Jetpack Security | `1.1.0-alpha06` | Android KeyStore AES-256 encrypted session token persistence. |
 | **Persistence** | Supabase PostgreSQL | `15+` | Relational database with Row-Level Security (RLS) for user records. |
 | | Supabase Storage | Object Store | Encrypted storage buckets for citizen documents (`documents` bucket). |
 | **Deployment** | Vercel | Global Edge | Fast static asset hosting and CDN caching for the React frontend. |
@@ -322,20 +304,6 @@ PCCOE-HackMatrix/
 │   ├── pyproject.toml            # Python linting and test configuration
 │   └── .env.example              # Microservice environment template
 │
-├── android_app/                  # Native Kotlin + Jetpack Compose Android application
-│   ├── app/
-│   │   ├── src/main/
-│   │   │   ├── java/com/fin/mobile/
-│   │   │   │   ├── data/         # Retrofit DTOs, Repositories, EncryptedSessionStorage
-│   │   │   │   ├── di/           # NetworkModule & dependency providers
-│   │   │   │   ├── ui/           # Jetpack Compose screens (Auth, Schemes, Vault, Reviewer)
-│   │   │   │   └── MainActivity.kt
-│   │   │   ├── res/              # Vector drawables, fonts, network_security_config.xml
-│   │   │   └── AndroidManifest.xml
-│   │   └── build.gradle.kts      # App module build configuration (SDK 26-37)
-│   ├── gradle/libs.versions.toml # Gradle Version Catalog
-│   └── gradlew.bat               # Windows Gradle Wrapper
-│
 └── docs/                         # Architecture documentation, design specs & assets
     ├── assets/                   # fin_brand_logo.png, fin_app_icon.png
     └── DEPLOYMENT_READINESS.md   # Deployment runbooks and audit reports
@@ -348,7 +316,6 @@ PCCOE-HackMatrix/
 ### Prerequisites & Verified Versions
 - **Node.js:** `v18.x` or `v20.x` ([Download Node.js](https://nodejs.org/))
 - **Python:** `v3.10.x` or `v3.11.x` ([Download Python](https://www.python.org/))
-- **Java Development Kit (JDK):** JDK 17 or JDK 21 (for Android builds)
 - **Git:** Latest version
 - **Supabase Account:** Free-tier project with PostgreSQL and Storage enabled.
 - **Google AI Studio API Key:** Gemini API key for policy explanations ([Google AI Studio](https://aistudio.google.com/)).
@@ -463,85 +430,7 @@ npm run dev
 
 ---
 
-## 11. Run the FIN Android App
-
-The native Android app is located in `android_app/` and supports **Android 8.0 (API level 26) through Android 16 (API level 37)**.
-
-### Option A: Run Directly from Android Studio
-1. Launch **Android Studio** (Hedgehog or newer recommended).
-2. Click **Open** and select the directory: `PCCOE-HackMatrix/android_app`.
-3. Allow Gradle to synchronize dependencies.
-4. Connect an Android phone via USB (with **USB Debugging** enabled in Developer Options) or start an Android Virtual Device (AVD).
-5. Ensure the active build variant is `debug`.
-6. Click the green **Run (▶)** button.
-7. Inspect runtime logs in the **Logcat** tab (filter by tag `com.fin.mobile`).
-
----
-
-### Option B: Build & Install Manually via Gradle CLI
-In a PowerShell terminal:
-```powershell
-cd android_app
-
-# 1. Run all 124 automated unit tests
-.\gradlew.bat testDebugUnitTest
-
-# 2. Build the Debug APK
-.\gradlew.bat assembleDebug
-
-# 3. Install directly to your connected device/emulator
-.\gradlew.bat installDebug
-```
-
----
-
-### Physical Phone vs. Emulator Networking (Important!)
-
-When testing on a physical phone, requests to `http://10.0.2.2:5000/` will **fail** because `10.0.2.2` is a virtual loopback IP that exists solely inside Android emulators.
-
-#### Method 1: USB Cable with ADB Reverse (Recommended for Local Dev)
-1. Plug your phone into your PC with a USB cable (USB Debugging enabled).
-2. Set `BASE_URL` in `android_app/app/build.gradle.kts` to `"http://127.0.0.1:5000/"`.
-3. Run this command in PowerShell:
-   ```powershell
-   & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" reverse tcp:5000 tcp:5000
-   ```
-4. All `http://127.0.0.1:5000/` traffic from your phone routes through the USB cable directly to your computer's backend!
-
-#### Method 2: Same Wi-Fi Network
-1. Connect both phone and PC to the same Wi-Fi network.
-2. Find your PC's IP address (e.g. `192.168.1.15`).
-3. Set `BASE_URL` in `android_app/app/build.gradle.kts` to `"http://192.168.1.15:5000/"`.
-4. Whitelist your IP in `android_app/app/src/main/res/xml/network_security_config.xml`.
-5. Rebuild with `.\gradlew.bat assembleDebug` and install on the phone.
-
----
-
-## 12. Android APK Location & Download Instructions
-
-### Local Build Artifact Path
-When you execute `.\gradlew.bat assembleDebug`, the resulting APK is generated locally at:
-```text
-android_app/app/build/outputs/apk/debug/app-debug.apk
-```
-- **File Size:** ~24 MB
-- **Package Name:** `com.fin.mobile`
-- **Minimum SDK:** 26 (Android 8.0 Oreo) | **Target SDK:** 37
-
-> [!NOTE]
-> **Why the APK is not directly downloadable from GitHub:**  
-> Large binary files (`*.apk`) are intentionally excluded by `.gitignore` to prevent repository bloat. To run the app on a physical phone, either build it locally using `.\gradlew.bat assembleDebug` or install from an official GitHub Release.
-
-### Public GitHub Release Placeholder
-<!-- TODO: Attach the compiled app-debug.apk or app-release.apk to a GitHub Release and update the link below -->
-When publishing a formal release, attach the APK to a GitHub Release:
-```markdown
-[Download FIN Android Release APK (v1.0)](https://github.com/DhruvOzha85/PCCOE-HackMatrix/releases/latest)
-```
-
----
-
-## 13. Configuration & Environment Variables
+## 11. Configuration & Environment Variables
 
 | Variable Name | Service | Purpose | Example / Default |
 | :--- | :---: | :--- | :--- |
@@ -556,11 +445,10 @@ When publishing a formal release, attach the APK to a GitHub Release:
 | `GEMINI_API_KEY` | Intelligence | Google AI Studio API key for Gemini LLM | `AIzaSy...` |
 | `GEMINI_MODEL` | Intelligence | Gemini model identifier | `gemini-2.5-flash` |
 | `VITE_API_URL` | Frontend | Backend API base URL consumed by React client | `http://localhost:5000/api` |
-| `BASE_URL` | Android | Retrofit base endpoint defined in `build.gradle.kts` | `http://127.0.0.1:5000/` |
 
 ---
 
-## 14. API Overview
+## 12. API Overview
 
 The backend exposes authenticated REST endpoints organized by civic domains:
 
@@ -595,72 +483,63 @@ The backend exposes authenticated REST endpoints organized by civic domains:
 
 ---
 
-## 15. Screenshots & Visual Demos
+## 13. Screenshots & Visual Demos
 
-<!-- TODO: Replace placeholder images with actual high-resolution screenshots from your web and mobile applications -->
+<!-- TODO: Replace placeholder images with actual high-resolution screenshots from your web application -->
 
 | 1. Citizen Dashboard & Discovery | 2. Deterministic Eligibility Verdict |
 | :---: | :---: |
 | <img src="docs/assets/fin_app_icon.png" alt="Citizen Dashboard" width="340" /><br><em>Search 4,752+ schemes with live filters and compatibility scores.</em> | <img src="docs/assets/fin_app_icon.png" alt="Eligibility Verdict" width="340" /><br><em>4-state verdict with quantified benefit amounts and clause citations.</em> |
 
-| 3. Document Vault & OCR Fact Extraction | 4. Native Android App (Compose) |
+| 3. Document Vault & OCR Fact Extraction | 4. Reviewer Governance Queue |
 | :---: | :---: |
-| <img src="docs/assets/fin_app_icon.png" alt="Document Vault" width="340" /><br><em>Extracts certificate IDs, issue dates, and authority seals.</em> | <img src="docs/assets/fin_app_icon.png" alt="Native Android App" width="340" /><br><em>Full feature parity on mobile with encrypted keystore session tokens.</em> |
+| <img src="docs/assets/fin_app_icon.png" alt="Document Vault" width="340" /><br><em>Extracts certificate IDs, issue dates, and authority seals.</em> | <img src="docs/assets/fin_app_icon.png" alt="Reviewer Queue" width="340" /><br><em>Administrative queue with side-by-side document verification controls.</em> |
 
-| 5. Reviewer Governance Queue | 6. Grounded Multilingual Assistant |
+| 5. Grounded Multilingual Assistant | |
 | :---: | :---: |
-| <img src="docs/assets/fin_app_icon.png" alt="Reviewer Queue" width="340" /><br><em>Administrative queue with side-by-side document verification controls.</em> | <img src="docs/assets/fin_app_icon.png" alt="Grounded Assistant" width="340" /><br><em>Policy questions answered strictly using official statutory citations.</em> |
+| <img src="docs/assets/fin_app_icon.png" alt="Grounded Assistant" width="340" /><br><em>Policy questions answered strictly using official statutory citations.</em> | |
 
 ---
 
-## 16. Testing & Quality Assurance
+## 14. Testing & Quality Assurance
 
 ### Verified Test Suites & Commands
 
-#### 1. Android Native Unit Test Suite
-- **Command:** `cd android_app && .\gradlew.bat testDebugUnitTest`
-- **Verified Result:** **124 tests executed, 0 failures, 0 skipped (100% pass rate in 2.76s)**.
-- **Coverage:** ViewModels (`Login`, `Signup`, `CitizenDashboard`, `SchemeDetail`, `Eligibility`, `DocumentVault`, `MyApplications`, `ReviewerQueue`), Repositories (`Auth`, `Scheme`, `Document`, `Chat`, `Reviewer`), and `SessionManager`.
-
-#### 2. Intelligence Python Test Suite
+#### 1. Intelligence Python Test Suite
 - **Command:** `cd Intelligence && pytest`
 - **Verified Result:** **337 tests passed** across API endpoints (25), Security & Rules (217), Document Parsers (23), and RAG Retrieval (72).
 
-#### 3. Backend Gateway Automated Tests
+#### 2. Backend Gateway Automated Tests
 - **Command:** `cd BackEnd && npm test`
 - **Verified Result:** Node.js native test runner verifies 18/18 CORS security tests and 14/14 auth-bypass rejection tests.
 
-#### 4. Frontend Production Build & Linting
+#### 3. Frontend Production Build & Linting
 - **Command:** `cd FrontEnd && npm run lint && npm run build`
 - **Verified Result:** Vite production build generates bundles in `dist/` in 1.47s with zero syntax or compilation errors.
 
 ---
 
-## 17. Security, Privacy & Responsible-Use Limitations
+## 15. Security, Privacy & Responsible-Use Limitations
 
 1. **Responsible AI Usage:**  
    FIN utilizes Large Language Models (Google Gemini 2.5 Flash) solely for natural language synthesis and citation formatting. **All hard eligibility checks are computed deterministically via boolean code rules** to eliminate hallucinations.
 2. **Informational Nature of Advice:**  
    Decisions rendered by FIN represent civic guidance based on available policy text. Legal verification and final benefit disbursement remain the exclusive authority of the respective government ministry.
-3. **Hardware-Backed Session Security:**  
-   The Android client stores session JWTs using Android KeyStore AES-256-GCM encryption (`EncryptedSharedPreferences`). Auto cloud backup is disabled (`android:allowBackup="false"`) to prevent token extraction.
-4. **Data Privacy & Upload Limits:**  
+3. **Data Privacy & Upload Limits:**  
    Uploaded citizen documents are strictly validated for magic byte signatures and limited to 10 MB. Files are stored in private Supabase buckets accessible only by authenticated users or authorized reviewers.
 
 ---
 
-## 18. Roadmap & Future Improvements
+## 16. Roadmap & Future Improvements
 
 ### Completed & Verified (Phases 1–8)
 - [x] Full responsive React 19 web portal with citizen and reviewer personas.
 - [x] Node.js Express 5 REST API gateway with JWT RBAC authentication.
 - [x] Python FastAPI intelligence microservice with hybrid BM25 + FAISS vector search across 4,752 schemes.
 - [x] Grounded Gemini 2.5 Flash RAG assistant with statutory citations.
-- [x] Native Kotlin Jetpack Compose Android client with 124 passing unit tests and encrypted keystore session storage.
 - [x] Side-by-side OCR document inspector and official acknowledgement receipt generator.
 
 ### In Progress
-- [ ] Automated CI/CD GitHub Actions workflow building and publishing signed APK releases.
 - [ ] Persistent database migration for chat history and real-time push notifications.
 
 ### Planned Future Scope
@@ -671,11 +550,11 @@ The backend exposes authenticated REST endpoints organized by civic domains:
 
 ---
 
-## 19. Contributors, Acknowledgements & License
+## 17. Contributors, Acknowledgements & License
 
 ### Team Members (PCCOE HackMatrix 2026)
 <!-- TODO: Add your complete team details below -->
-- **Dhruv Ojha** — Full-Stack Architecture, Backend & Android Development — [GitHub (@DhruvOzha85)](https://github.com/DhruvOzha85)
+- **Dhruv Ojha** — Full-Stack Architecture & Backend Development — [GitHub (@DhruvOzha85)](https://github.com/DhruvOzha85)
 - `<!-- TODO: Member 2 Name -->` — `<!-- Role -->` — `<!-- GitHub Profile Link -->`
 - `<!-- TODO: Member 3 Name -->` — `<!-- Role -->` — `<!-- GitHub Profile Link -->`
 - `<!-- TODO: Member 4 Name -->` — `<!-- Role -->` — `<!-- GitHub Profile Link -->`
@@ -683,7 +562,7 @@ The backend exposes authenticated REST endpoints organized by civic domains:
 ### Acknowledgements
 - **HackMatrix 2026** Organizers, Mentors, and Faculty at **Pimpri Chinchwad College of Engineering (PCCOE)**.
 - **MyScheme.gov.in** and the **National Informatics Centre (NIC)** for publishing open public welfare policy datasets.
-- Open-source communities behind **React**, **FastAPI**, **Jetpack Compose**, **Supabase**, and **Google Gemini**.
+- Open-source communities behind **React**, **FastAPI**, **Supabase**, and **Google Gemini**.
 
 ### License
 This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
